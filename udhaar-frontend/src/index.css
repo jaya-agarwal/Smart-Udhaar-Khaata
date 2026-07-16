@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  /* Color tokens — pulled from the physical object this app replaces:
+     a bahi khata (bound ledger register) with a maroon cover and ivory pages */
+  --color-bahi: #7A2331;
+  --color-bahi-dark: #5C1A25;
+  --color-bahi-light: #9A3A47;
+  --color-ink: #1F3A5F;
+  --color-ink-light: #3A5980;
+  --color-paid: #3C7A5B;
+  --color-paid-light: #E8F1EC;
+  --color-due: #B3402F;
+  --color-due-light: #FBEAE7;
+  --color-paper: #F7F2E6;
+  --color-paper-dark: #EFE7D4;
+  --color-charcoal: #2B2620;
+  --color-charcoal-soft: #5C5548;
+  --color-rule: #D9CDB0;
+
+  /* Type tokens */
+  --font-display: "Fraunces", serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-paper);
+    color: var(--color-charcoal);
+  }
+
+  ::selection {
+    background-color: var(--color-bahi);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-bahi);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  .font-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ledger-row {
+    position: relative;
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .ledger-row::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+  }
+
+  .ledger-row--credit::before {
+    background-color: var(--color-ink);
+  }
+
+  .ledger-row--payment::before {
+    background-color: var(--color-paid);
+  }
+}

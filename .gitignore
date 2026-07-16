@@ -1,0 +1,27 @@
+# Frontend
+udhaar-frontend/node_modules/
+udhaar-frontend/dist/
+
+# Backend
+udhaar-backend/node_modules/
+
+# Environment files
+.env
+**/.env
+
+# SQLite temporary files
+*.db-shm
+*.db-wal
+*.sqlite-shm
+*.sqlite-wal
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+# SQLite temporary files
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite-journal
